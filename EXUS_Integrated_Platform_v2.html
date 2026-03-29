@@ -1,1 +1,2338 @@
-<html><body>placeholder</body></html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXUS — The Integrated Energy-Digital Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-core: #009CB8;
+  --teal-dark: #00768A;
+  --teal-deeper: #005B6C;
+  --teal-muted: #2C868E;
+  --near-black: #080808;
+  --deep-navy: #002E35;
+  --dark-teal: #004551;
+  --soft-teal: #EAF5F7;
+  --light-gray: #F2F2F2;
+  --pale-teal: #CDEDEF;
+  --med-gray: #939393;
+  --light-border: #D9D9D9;
+  --amber: #E8A838;
+  --red-accent: #D94F4F;
+  --green-accent: #2ECC71;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Lato', sans-serif;
+  color: var(--near-black);
+  background: #fff;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* === SLIDE SYSTEM === */
+.slide {
+  min-height: 100vh;
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 80px;
+  right: 80px;
+  height: 1px;
+  background: var(--light-border);
+}
+
+.slide-dark {
+  background: var(--deep-navy);
+  color: #fff;
+}
+
+.slide-dark::after { background: rgba(255,255,255,0.1); }
+
+.slide-teal {
+  background: linear-gradient(135deg, var(--teal-deeper) 0%, var(--deep-navy) 100%);
+  color: #fff;
+}
+
+.slide-soft {
+  background: var(--soft-teal);
+}
+
+/* === TYPOGRAPHY === */
+h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; }
+
+.slide-title {
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--deep-navy);
+  margin-bottom: 16px;
+  letter-spacing: -0.8px;
+  line-height: 1.15;
+}
+
+.slide-dark .slide-title,
+.slide-teal .slide-title { color: #fff; }
+
+.slide-subtitle {
+  font-size: 1.05rem;
+  color: var(--teal-dark);
+  font-weight: 400;
+  margin-bottom: 48px;
+  max-width: 850px;
+  line-height: 1.6;
+}
+
+.slide-dark .slide-subtitle,
+.slide-teal .slide-subtitle { color: rgba(255, 255, 255, 0.85); }
+
+.section-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal-core);
+  margin-bottom: 20px;
+}
+
+.slide-dark .section-label,
+.slide-teal .section-label { color: var(--amber); }
+
+p.body-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--near-black);
+  max-width: 900px;
+  margin-bottom: 16px;
+}
+
+.slide-dark p.body-text { color: rgba(255,255,255,0.85); }
+
+.highlight { color: var(--teal-core); font-weight: 700; }
+.slide-dark .highlight { color: var(--amber); }
+
+/* === COVER === */
+.cover {
+  background: linear-gradient(160deg, var(--deep-navy) 0%, #001820 50%, var(--teal-deeper) 100%);
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 156, 184, 0.18) 0%, transparent 70%);
+}
+
+.cover::after { display: none; }
+
+.cover-brand {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 5.5rem;
+  font-weight: 900;
+  letter-spacing: 12px;
+  background: linear-gradient(135deg, var(--teal-core) 0%, var(--pale-teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+  line-height: 1;
+}
+
+.cover-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 20px;
+  line-height: 1.3;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cover-sub {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 700px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+.cover-tagline {
+  font-size: 1.05rem;
+  color: var(--amber);
+  max-width: 700px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.cover-meta {
+  font-size: 0.8rem;
+  color: rgba(147, 147, 147, 0.95);
+  letter-spacing: 1px;
+}
+
+.cover-divider {
+  width: 80px;
+  height: 3px;
+  background: var(--teal-core);
+  margin: 36px auto;
+}
+
+/* === KPI CARDS === */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.kpi-card {
+  background: var(--deep-navy);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid var(--dark-teal);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 156, 184, 0.15);
+}
+
+.kpi-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--pale-teal);
+  margin-bottom: 12px;
+}
+
+.kpi-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--teal-core);
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.kpi-source {
+  font-size: 0.7rem;
+  color: rgba(147, 147, 147, 0.9);
+  line-height: 1.4;
+}
+
+/* === SIDE-BY-SIDE COMPARISON === */
+.comparison-container {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 0;
+  align-items: stretch;
+  margin: 30px 0;
+}
+
+.comparison-panel {
+  border-radius: 16px;
+  padding: 40px 36px;
+  position: relative;
+}
+
+.panel-traditional {
+  background: var(--light-gray);
+  border: 2px solid var(--light-border);
+}
+
+.panel-exus {
+  background: linear-gradient(135deg, var(--deep-navy) 0%, var(--teal-deeper) 100%);
+  color: #fff;
+  border: 2px solid var(--teal-core);
+  box-shadow: 0 12px 40px rgba(0, 156, 184, 0.25);
+}
+
+.panel-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vs-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--amber);
+  color: var(--near-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  z-index: 1;
+}
+
+.panel-tag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.panel-traditional .panel-tag { color: var(--med-gray); }
+.panel-exus .panel-tag { color: var(--amber); }
+
+.panel-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.panel-traditional .panel-title { color: var(--near-black); }
+.panel-exus .panel-title { color: #fff; }
+
+/* Perimeter diagram */
+.perimeter-diagram {
+  position: relative;
+  padding: 24px;
+  border-radius: 12px;
+  margin: 16px 0;
+  min-height: 200px;
+}
+
+.perimeter-narrow {
+  border: 2px dashed var(--med-gray);
+  background: #fff;
+}
+
+.perimeter-wide {
+  border: 2px solid var(--teal-core);
+  background: rgba(0,156,184,0.08);
+}
+
+.perimeter-label {
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  background: inherit;
+  padding: 0 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.perimeter-narrow .perimeter-label {
+  color: var(--med-gray);
+  background: var(--light-gray);
+}
+
+.perimeter-wide .perimeter-label {
+  color: var(--teal-core);
+  background: var(--deep-navy);
+}
+
+.dc-core {
+  text-align: center;
+  padding: 16px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.panel-traditional .dc-core {
+  background: var(--light-gray);
+  border: 1px solid var(--light-border);
+  color: var(--near-black);
+}
+
+.panel-exus .dc-core {
+  background: rgba(0,156,184,0.2);
+  border: 1px solid var(--teal-core);
+  color: var(--teal-core);
+}
+
+.asset-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.asset-chip {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.panel-exus .asset-chip {
+  background: rgba(0,156,184,0.15);
+  color: var(--pale-teal);
+  border: 1px solid rgba(0,156,184,0.3);
+}
+
+.arrow-out {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 0.8rem;
+}
+
+.arrow-out .arrow { color: var(--med-gray); font-size: 1.2rem; }
+.panel-exus .arrow-out .arrow { color: var(--teal-core); }
+
+.panel-outcome {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.panel-traditional .panel-outcome {
+  background: #fff;
+  border-left: 3px solid var(--red-accent);
+  color: var(--near-black);
+}
+
+.panel-exus .panel-outcome {
+  background: rgba(46,204,113,0.1);
+  border-left: 3px solid var(--green-accent);
+  color: #fff;
+}
+
+/* === COMPETITIVE MATRIX === */
+.matrix-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 32px 0;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.matrix-table thead th {
+  background: var(--deep-navy);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 16px 14px;
+  text-align: center;
+}
+
+.matrix-table thead th:first-child { text-align: left; padding-left: 24px; }
+.matrix-table thead th:last-child { text-align: left; }
+
+.matrix-table tbody td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid var(--light-border);
+  vertical-align: middle;
+}
+
+.matrix-table tbody td:first-child {
+  text-align: left;
+  padding-left: 24px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+}
+
+.matrix-table tbody td:last-child {
+  text-align: left;
+  font-size: 0.78rem;
+  color: var(--med-gray);
+  max-width: 240px;
+}
+
+.matrix-table tbody tr:hover { background: rgba(234, 245, 247, 0.5); }
+
+.matrix-table tbody tr.row-exus {
+  background: linear-gradient(90deg, rgba(0, 156, 184, 0.08) 0%, rgba(0, 156, 184, 0.03) 100%);
+}
+
+.matrix-table tbody tr.row-exus td:first-child { color: var(--teal-core); }
+.matrix-table tbody tr.row-exus td:last-child { color: var(--teal-core); font-weight: 600; }
+
+.dot {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.dot-strong { background: var(--teal-core); }
+.dot-partial { background: var(--amber); }
+.dot-weak { background: transparent; border: 2px solid var(--light-border); }
+
+/* === LANDSCAPE MAP === */
+.landscape-container {
+  position: relative;
+  width: 100%;
+  height: 620px;
+  background: var(--light-gray);
+  border-radius: 16px;
+  margin: 32px 0;
+  overflow: visible;
+  border: 1px solid var(--light-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  padding-top: 20px;
+}
+
+.landscape-axis-x {
+  position: absolute;
+  bottom: 30px;
+  left: 80px;
+  right: 40px;
+  height: 2px;
+  background: var(--med-gray);
+}
+
+.landscape-axis-x::before {
+  content: 'DC / Powered Land Development Capability';
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--med-gray);
+  white-space: nowrap;
+}
+
+.landscape-axis-x::after {
+  content: '→';
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  font-size: 1rem;
+  color: var(--med-gray);
+}
+
+.landscape-axis-y {
+  position: absolute;
+  top: 20px;
+  bottom: 60px;
+  left: 80px;
+  width: 2px;
+  background: var(--med-gray);
+}
+
+.landscape-axis-y::before {
+  content: 'Energy Generation Ownership & BTM Capability';
+  position: absolute;
+  top: 50%;
+  left: -18px;
+  transform: rotate(-90deg) translateX(-50%);
+  transform-origin: left center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--med-gray);
+  white-space: nowrap;
+}
+
+.landscape-axis-y::after {
+  content: '↑';
+  position: absolute;
+  top: -10px;
+  left: -5px;
+  font-size: 1rem;
+  color: var(--med-gray);
+}
+
+/* Quadrant labels */
+.quadrant-label {
+  position: absolute;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(0,46,53,0.2);
+  pointer-events: none;
+}
+
+.q-tl { top: 50px; left: 100px; }
+.q-tr { top: 50px; right: 60px; }
+.q-bl { bottom: 65px; left: 100px; }
+.q-br { bottom: 65px; right: 60px; }
+
+/* Player bubbles */
+.player-bubble {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  cursor: default;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 2;
+}
+
+.player-bubble:hover {
+  transform: scale(1.12);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+.player-bubble .bubble-label {
+  position: absolute;
+  bottom: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--near-black);
+  pointer-events: none;
+  text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff;
+  z-index: 5;
+}
+
+.player-bubble .bubble-sublabel {
+  position: absolute;
+  bottom: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: var(--teal-deeper);
+  pointer-events: none;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff;
+  z-index: 5;
+}
+
+/* Tooltip */
+.player-bubble .tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--deep-navy);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  white-space: nowrap;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.player-bubble .tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--deep-navy);
+}
+
+.player-bubble:hover .tooltip { display: block; }
+
+/* Bubble types */
+.bubble-integrated {
+  background: linear-gradient(135deg, var(--teal-core), var(--teal-deeper));
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(0,156,184,0.3);
+}
+
+.bubble-energy {
+  background: var(--amber);
+  color: var(--near-black);
+}
+
+.bubble-dc {
+  background: var(--med-gray);
+  color: #fff;
+}
+
+.bubble-neocloud {
+  background: #6C5CE7;
+  color: #fff;
+}
+
+.bubble-exus {
+  background: linear-gradient(135deg, var(--teal-core), var(--teal-dark));
+  color: #fff;
+  border: 3px solid var(--amber);
+  box-shadow: 0 0 0 4px rgba(232,168,56,0.3), 0 4px 20px rgba(0,156,184,0.4), 0 0 20px rgba(0,156,184,0.6);
+  z-index: 5;
+  animation: pulse-glow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(232, 168, 56, 0.25), 0 4px 20px rgba(0, 156, 184, 0.3), 0 0 16px rgba(0, 156, 184, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(232, 168, 56, 0.4), 0 4px 24px rgba(0, 156, 184, 0.45), 0 0 24px rgba(0, 156, 184, 0.6);
+  }
+}
+
+/* Highlight zone */
+.highlight-zone {
+  position: absolute;
+  border: 2px dashed var(--teal-core);
+  border-radius: 20px;
+  background: rgba(0,156,184,0.04);
+  z-index: 1;
+}
+
+.zone-label {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--teal-core);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* === FOUR LAYERS === */
+.layers-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 32px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.layer-bar {
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.layer-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  opacity: 0.25;
+  min-width: 60px;
+}
+
+.layer-content h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+.layer-content p {
+  font-size: 0.82rem;
+  opacity: 0.9;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.layer-1 { background: var(--teal-deeper); color: #fff; }
+.layer-2 { background: var(--teal-dark); color: #fff; }
+.layer-3 { background: var(--teal-core); color: #fff; }
+.layer-4 { background: var(--pale-teal); color: var(--deep-navy); }
+
+/* === CALLOUT === */
+.callout {
+  border-left: 4px solid var(--teal-core);
+  background: var(--soft-teal);
+  padding: 24px 28px;
+  border-radius: 0 12px 12px 0;
+  margin: 28px 0;
+  max-width: 100%;
+}
+
+.callout p {
+  font-size: 0.95rem;
+  color: var(--deep-navy);
+  font-style: italic;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.callout p + p {
+  margin-top: 16px;
+}
+
+.callout-dark {
+  background: rgba(0, 69, 81, 0.4);
+  border-left-color: var(--amber);
+}
+
+.callout-dark p { color: rgba(255, 255, 255, 0.9); }
+
+/* === LEGEND === */
+.legend-row {
+  display: flex;
+  gap: 28px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--med-gray);
+  font-weight: 600;
+}
+
+.legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* === TWO-COL LAYOUT === */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin: 32px 0;
+}
+
+.two-col-wide {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  margin: 32px 0;
+}
+
+/* === DEPENDENCY CARDS === */
+.dep-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 32px 0;
+}
+
+.dep-card {
+  border-radius: 12px;
+  padding: 32px 28px;
+  border: 1px solid var(--light-border);
+  background: #fff;
+  transition: box-shadow 0.2s;
+}
+
+.dep-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.dep-card .dep-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--teal-core);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.dep-card h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--teal-deeper);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.dep-card p {
+  font-size: 0.82rem;
+  color: var(--near-black);
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.dep-card .dep-stat {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--teal-core);
+  margin-top: 16px;
+}
+
+/* === SB ENERGY COMPARISON === */
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 28px 0;
+  font-size: 0.82rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.compare-table th {
+  background: var(--deep-navy);
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.compare-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--light-border);
+  vertical-align: top;
+}
+
+.compare-table tbody tr:nth-child(even) { background: rgba(234, 245, 247, 0.4); }
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.badge-yes { background: rgba(0,156,184,0.12); color: var(--teal-deeper); }
+.badge-partial { background: rgba(232,168,56,0.15); color: var(--amber); }
+.badge-no { background: rgba(217,79,79,0.1); color: var(--red-accent); }
+
+/* === PAGE NUMBER === */
+.page-number {
+  position: absolute;
+  bottom: 24px;
+  right: 80px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  color: var(--med-gray);
+  font-weight: 600;
+}
+
+.slide-dark .page-number,
+.slide-teal .page-number { color: rgba(255, 255, 255, 0.35); }
+
+/* === CONFIDENTIAL STAMP === */
+.confidential {
+  position: absolute;
+  top: 28px;
+  right: 80px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--med-gray);
+  opacity: 0.6;
+}
+
+.slide-dark .confidential,
+.slide-teal .confidential { color: rgba(255, 255, 255, 0.25); }
+
+/* === NEW STYLES FOR ENHANCED SLIDES 3, 3B, 3C === */
+
+/* Network Topology Background */
+.network-bg {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #0A0F12 0%, #001820 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  /* Subtle dot grid pattern */
+  background-image:
+    radial-gradient(circle, rgba(0, 156, 184, 0.15) 1px, transparent 1px),
+    linear-gradient(135deg, #0A0F12 0%, #001820 100%);
+  background-size: 40px 40px, 100% 100%;
+  background-position: 0 0, 0 0;
+  padding: 0;
+  margin: 24px 0;
+}
+
+.network-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Glass-morphism node styling (for future use) */
+.network-node {
+  backdrop-filter: blur(10px);
+  background: rgba(10, 15, 18, 0.7);
+  border: 1px solid rgba(0, 156, 184, 0.5);
+  border-radius: 10px;
+  padding: 12px;
+  color: #fff;
+}
+
+/* Glowing connection lines */
+.glow-line {
+  filter: drop-shadow(0 0 3px rgba(0, 156, 184, 0.8));
+}
+
+/* Glass-morphism stat cards */
+.stat-cards-row.glass {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+  padding: 0;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 156, 184, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 16px rgba(0, 156, 184, 0.3);
+}
+
+.glass-card .stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--pale-teal);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.glass-card .stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--teal-core);
+  letter-spacing: 1px;
+}
+
+/* Horizontal Comparison Bars */
+.metrics-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 28px 0;
+}
+
+.metric-bar-row {
+  display: grid;
+  grid-template-columns: 150px 1fr 120px;
+  gap: 20px;
+  align-items: center;
+}
+
+.metric-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--deep-navy);
+  text-align: right;
+  min-width: 150px;
+}
+
+.metric-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.metric-bar {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+  position: relative;
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+.metric-trad {
+  background: linear-gradient(90deg, var(--red-accent), #E57373);
+  width: 100%;
+}
+
+.metric-exus {
+  background: linear-gradient(90deg, var(--teal-core), var(--teal-dark));
+  width: 100%;
+}
+
+.metric-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--near-black);
+  text-align: center;
+  min-width: 120px;
+}
+
+/* Timeline Comparison */
+.timeline-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin: 32px 0;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.timeline-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--deep-navy);
+  min-width: 140px;
+  text-align: right;
+}
+
+.timeline-bar {
+  flex: 1;
+  height: 52px;
+  border-radius: 8px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+}
+
+.timeline-trad {
+  background: linear-gradient(90deg, #D0D0D0 0%, #D0D0D0 30%, var(--red-accent) 30%, var(--red-accent) 100%);
+}
+
+.timeline-exus {
+  background: linear-gradient(90deg, var(--teal-core), var(--teal-dark));
+}
+
+.timeline-badge {
+  position: absolute;
+  right: 18px;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+/* Metric Stat Cards (for slide 3b) */
+.stat-cards-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin: 32px 0;
+}
+
+.stat-card {
+  background: rgba(0, 156, 184, 0.08);
+  border: 1.5px solid var(--teal-core);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.stat-card:hover {
+  background: rgba(0, 156, 184, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 156, 184, 0.15);
+}
+
+.stat-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--teal-core);
+  line-height: 1;
+}
+
+.slide-dark .stat-card {
+  background: rgba(0, 156, 184, 0.12);
+  border-color: rgba(0, 156, 184, 0.5);
+}
+
+.slide-dark .stat-label {
+  color: var(--pale-teal);
+}
+
+.slide-dark .stat-value {
+  color: #fff;
+}
+
+/* Economics callout */
+.economics-callout {
+  background: rgba(0, 156, 184, 0.06);
+  border: 2px solid var(--teal-core);
+  border-left: 4px solid var(--teal-core);
+  border-radius: 0 12px 12px 0;
+  padding: 32px;
+  margin: 32px 0;
+  font-size: 0.95rem;
+  color: var(--deep-navy);
+  line-height: 1.7;
+}
+
+.economics-callout strong {
+  color: var(--teal-deeper);
+  font-weight: 800;
+}
+
+/* === PRINT === */
+@page {
+  size: 16in 9in landscape;
+  margin: 0;
+}
+
+@media print {
+  html, body { margin: 0; padding: 0; }
+  .slide { page-break-after: always; min-height: auto; padding: 60px 80px; page-break-inside: avoid; }
+  .slide::after { display: none; }
+  .confidential, .page-number { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================= SLIDE 1: COVER ============================= -->
+<div class="slide cover">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="cover-brand">EXUS</div>
+  <div class="cover-title">The Integrated Energy-Digital Platform</div>
+  <div class="cover-divider"></div>
+  <div class="cover-sub">
+    Why Combining Exus Renewables and Exus Digital Creates a Structurally Differentiated Position in European Data Centre Infrastructure
+  </div>
+  <div class="cover-tagline">The only European platform combining energy origination, storage, flexibility, and digital infrastructure delivery.</div>
+  <div class="cover-meta">Prepared for the Board of Directors & Investment Committee &nbsp;|&nbsp; March 2026 &nbsp;|&nbsp; Strictly Private & Confidential</div>
+  <span class="page-number">1</span>
+</div>
+
+<!-- ============================= SLIDE 2: EXECUTIVE SUMMARY ============================= -->
+<div class="slide">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">Executive Summary</div>
+  <h1 class="slide-title">Power Is the New Land</h1>
+  <div class="slide-subtitle">The binding constraint for European data centre growth is not capital, not land, not permits — it is power. Exus is the only European player built to solve it.</div>
+
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">EU DC Demand by 2030</div>
+      <div class="kpi-value">35 GW</div>
+      <div class="kpi-source">IEA / McKinsey 2026</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Power Sector M&A 2025</div>
+      <div class="kpi-value">$141.9bn</div>
+      <div class="kpi-source">35 deals · 5× increase from 2024</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">ED Pipeline</div>
+      <div class="kpi-value">3.3 GW</div>
+      <div class="kpi-source">4 sites · Portugal · Poland · Germany · UK</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Energy Cost Advantage</div>
+      <div class="kpi-value">40–60%</div>
+      <div class="kpi-source">vs. standard grid procurement</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>European data centre capacity is forecast to grow from 12 GW to over 35 GW by 2030. Power sector M&A reached $141.9 billion across 35 deals in 2025 — a 5× increase from $28 billion in 2024. Leading infrastructure investors — KKR, EQT, Brookfield, Blackstone — are converging at the energy-digital nexus. The bottleneck is not demand or capital. It is power.</p>
+    <p style="margin-top:16px;">Exus is the only European platform that controls the full energy value chain behind data centres: origination, storage, flexibility, grid interface, and campus delivery. The 3.3 GW ED pipeline across four sites represents €1.3bn+ in enterprise value at entitled land stage. The €230–250M capital commitment enables conversion from pipeline to powered land within 18–24 months before competitors mobilise.</p>
+  </div>
+  <span class="page-number">2</span>
+</div>
+
+<!-- ============================= SLIDE 3: TWO PARADIGMS (ENHANCED) ============================= -->
+<div class="slide">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">The Core Thesis</div>
+  <h1 class="slide-title">Two Paradigms in Data Centre Energy</h1>
+  <div class="slide-subtitle">The fundamental distinction: scope of development. Traditional players develop within the DC perimeter. Exus builds the energy ecosystem around it.</div>
+
+  <div class="comparison-container">
+    <!-- Traditional Panel -->
+    <div class="comparison-panel panel-traditional">
+      <div class="panel-tag">The Market Standard</div>
+      <div class="panel-title">Traditional Developer</div>
+      <div class="panel-title" style="font-size:0.85rem; color:var(--med-gray); margin-top:-14px; margin-bottom:16px;">Hyperscaler · Neo-Cloud · RE Developer</div>
+
+      <div class="perimeter-diagram perimeter-narrow">
+        <div class="perimeter-label">DC Land Perimeter</div>
+        <div class="dc-core">Data Centre Campus</div>
+        <div class="dc-core" style="background:#fff; font-size:0.75rem; font-weight:400;">Entitled Land + Building + IT Infrastructure</div>
+      </div>
+
+      <div class="arrow-out">
+        <span class="arrow">→</span>
+        <span><strong>Grid</strong> — Power purchased via PPAs</span>
+      </div>
+      <div class="arrow-out">
+        <span class="arrow">→</span>
+        <span>7–10 year connection queues in FLAP-D</span>
+      </div>
+
+      <div class="panel-outcome">
+        <span style="color:var(--red-accent);">⚠</span> Grid-dependent · Curtailment-exposed · No energy cost edge · Procurement-only approach
+      </div>
+    </div>
+
+    <!-- VS -->
+    <div class="panel-vs"><div class="vs-badge">VS</div></div>
+
+    <!-- EXUS Panel -->
+    <div class="comparison-panel panel-exus">
+      <div class="panel-tag">The EXUS Approach</div>
+      <div class="panel-title">Integrated Energy Island</div>
+      <div class="panel-title" style="font-size:0.85rem; color:var(--pale-teal); margin-top:-14px; margin-bottom:16px;">Behind-the-Meter · Beyond the DC Perimeter</div>
+
+      <div class="perimeter-diagram perimeter-wide">
+        <div class="perimeter-label">Energy Island — Full Energy Perimeter</div>
+        <div class="dc-core">Data Centre Campus</div>
+        <div class="asset-grid">
+          <div class="asset-chip">☀ Solar PV</div>
+          <div class="asset-chip">🔋 BESS</div>
+          <div class="asset-chip">🔥 Gas Peaker</div>
+          <div class="asset-chip">📊 EMS</div>
+        </div>
+      </div>
+
+      <div class="arrow-out">
+        <span class="arrow">↔</span>
+        <span><strong>Grid</strong> — Supplementary + export revenue</span>
+      </div>
+      <div class="arrow-out">
+        <span class="arrow">⚡</span>
+        <span>Sub-24 month speed-to-power</span>
+      </div>
+
+      <div class="panel-outcome">
+        <span style="color:var(--green-accent);">✓</span> Energy cost: 40–60% below grid · Speed to power: 18–24 months vs. 36–60 months · Grid dependence: <30% supplementary
+      </div>
+    </div>
+  </div>
+  <span class="page-number">3</span>
+</div>
+
+<!-- ============================= SLIDE 3B: INSIDE THE ENERGY ISLAND ============================= -->
+<div class="slide slide-dark">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">The Core Thesis</div>
+  <h1 class="slide-title">Inside the Energy Island</h1>
+  <div class="slide-subtitle">The Exus model wraps the data centre campus in a self-contained energy ecosystem — owned generation, storage, and flexibility assets orchestrated through a single Energy Management System.</div>
+
+  <div class="network-bg" style="padding:10px 0 0;">
+    <svg class="network-diagram" viewBox="0 0 1130 480" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; min-height:420px; display:block;">
+      <defs>
+        <filter id="glowLine">
+          <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glowStrong">
+          <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <filter id="glowEMS">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <radialGradient id="substGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:#009CB8;stop-opacity:0.12"/>
+          <stop offset="100%" style="stop-color:#005B6C;stop-opacity:0.02"/>
+        </radialGradient>
+        <radialGradient id="dcGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" style="stop-color:#009CB8;stop-opacity:0.10"/>
+          <stop offset="100%" style="stop-color:#002E35;stop-opacity:0.02"/>
+        </radialGradient>
+        <marker id="arrowTeal" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6" fill="#009CB8" opacity="0.7"/>
+        </marker>
+        <marker id="arrowAmber" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6" fill="#E8A838" opacity="0.6"/>
+        </marker>
+        <marker id="arrowGreenStart" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto-start-reverse">
+          <path d="M8,0 L0,3 L8,6" fill="#2ECC71" opacity="0.7"/>
+        </marker>
+        <marker id="arrowGreenEnd" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <path d="M0,0 L8,3 L0,6" fill="#2ECC71" opacity="0.7"/>
+        </marker>
+        <style>
+          @keyframes networkPulse { 0%,100%{filter:drop-shadow(0 0 6px rgba(0,156,184,0.7))} 50%{filter:drop-shadow(0 0 14px rgba(0,156,184,1))} }
+          @keyframes flowPulse { 0%{stroke-dashoffset:20} 100%{stroke-dashoffset:0} }
+          @keyframes emsPulse { 0%,100%{opacity:0.5} 50%{opacity:0.9} }
+          .glow-line { animation: flowPulse 2.5s linear infinite; }
+          .node-asset { animation: networkPulse 3s ease-in-out infinite; }
+        </style>
+      </defs>
+
+      <!-- Background glows -->
+      <circle cx="430" cy="230" r="200" fill="url(#substGlow)"/>
+      <circle cx="830" cy="230" r="160" fill="url(#dcGlow)"/>
+
+      <!-- ═══════════════ BTM PERIMETER (dashed boundary - extended to include EMS) ═══════════════ -->
+      <rect x="20" y="15" width="685" height="450" rx="24" fill="none" stroke="#009CB8" stroke-width="1.5" stroke-dasharray="10,5" opacity="0.25"/>
+      <text x="390" y="14" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" font-weight="700" fill="#009CB8" letter-spacing="2" opacity="0.5">BEHIND-THE-METER PERIMETER</text>
+
+      <!-- ═══════════════ CONNECTION LINES ═══════════════ -->
+      <!-- Solar → Substation -->
+      <path d="M 210 145 C 280 145 310 210 340 215" class="glow-line" stroke="#009CB8" stroke-width="2.5" fill="none" stroke-dasharray="8,4" filter="url(#glowLine)" marker-end="url(#arrowTeal)"/>
+      <!-- Gas Peaker → Substation -->
+      <path d="M 210 345 C 280 345 310 260 340 250" class="glow-line" stroke="#009CB8" stroke-width="2.5" fill="none" stroke-dasharray="8,4" filter="url(#glowLine)" marker-end="url(#arrowTeal)"/>
+      <!-- BESS ↔ Substation (bi-directional with arrows both ends) -->
+      <path d="M 430 140 L 430 175" class="glow-line" stroke="#2ECC71" stroke-width="2.5" fill="none" stroke-dasharray="6,3" filter="url(#glowLine)" marker-start="url(#arrowGreenStart)" marker-end="url(#arrowGreenEnd)"/>
+      <!-- Substation → EMS -->
+      <path d="M 520 230 L 540 230" class="glow-line" stroke="#009CB8" stroke-width="2.5" fill="none" stroke-dasharray="8,4" filter="url(#glowLine)" marker-end="url(#arrowTeal)"/>
+      <!-- EMS → DC Campus (main power trunk, thickest) -->
+      <path d="M 650 230 L 730 230" class="glow-line" stroke="#009CB8" stroke-width="4" fill="none" stroke-dasharray="10,4" filter="url(#glowStrong)" marker-end="url(#arrowTeal)"/>
+      <!-- Grid → EMS (amber, dashed, routes LEFT under DC Campus then UP into EMS bottom) -->
+      <path d="M 770 385 L 595 385 L 595 305" stroke="#E8A838" stroke-width="2" fill="none" stroke-dasharray="6,4" opacity="0.45" filter="url(#glowLine)" marker-end="url(#arrowAmber)"/>
+
+      <!-- ═══════════════ LEFT: GENERATION ASSETS ═══════════════ -->
+
+      <!-- SOLAR FARM -->
+      <g>
+        <rect class="node-asset" x="40" y="80" width="170" height="120" rx="12" fill="rgba(8,8,8,0.75)" stroke="#E8A838" stroke-width="2"/>
+        <!-- Solar panel array icon -->
+        <g transform="translate(85,105)">
+          <!-- Panel 1 -->
+          <rect x="0" y="0" width="28" height="18" rx="2" fill="none" stroke="#E8A838" stroke-width="1.2" transform="skewY(-8)"/>
+          <line x1="9" y1="0" x2="9" y2="18" stroke="#E8A838" stroke-width="0.5" opacity="0.6" transform="skewY(-8)"/>
+          <line x1="19" y1="0" x2="19" y2="18" stroke="#E8A838" stroke-width="0.5" opacity="0.6" transform="skewY(-8)"/>
+          <line x1="0" y1="9" x2="28" y2="9" stroke="#E8A838" stroke-width="0.5" opacity="0.6" transform="skewY(-8)"/>
+          <!-- Panel 2 -->
+          <rect x="34" y="0" width="28" height="18" rx="2" fill="none" stroke="#E8A838" stroke-width="1.2" transform="skewY(-8)"/>
+          <line x1="43" y1="0" x2="43" y2="18" stroke="#E8A838" stroke-width="0.5" opacity="0.6" transform="skewY(-8)"/>
+          <line x1="53" y1="0" x2="53" y2="18" stroke="#E8A838" stroke-width="0.5" opacity="0.6" transform="skewY(-8)"/>
+          <!-- Sun rays -->
+          <circle cx="30" cy="-12" r="5" fill="none" stroke="#E8A838" stroke-width="1" opacity="0.5"/>
+          <line x1="30" y1="-20" x2="30" y2="-24" stroke="#E8A838" stroke-width="0.8" opacity="0.4"/>
+          <line x1="22" y1="-12" x2="18" y2="-12" stroke="#E8A838" stroke-width="0.8" opacity="0.4"/>
+          <line x1="38" y1="-12" x2="42" y2="-12" stroke="#E8A838" stroke-width="0.8" opacity="0.4"/>
+        </g>
+        <text x="125" y="162" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="13" font-weight="700" fill="#fff">Solar Farm</text>
+        <text x="125" y="180" text-anchor="middle" font-family="Lato,sans-serif" font-size="10" fill="#E8A838">200–500 MW</text>
+      </g>
+
+      <!-- GAS PEAKER -->
+      <g>
+        <rect class="node-asset" x="40" y="280" width="170" height="120" rx="12" fill="rgba(8,8,8,0.75)" stroke="#D94F4F" stroke-width="2"/>
+        <!-- Turbine + flame icon -->
+        <g transform="translate(95,305)">
+          <!-- Turbine body -->
+          <rect x="0" y="10" width="45" height="20" rx="4" fill="none" stroke="#D94F4F" stroke-width="1.2"/>
+          <rect x="8" y="14" width="8" height="12" rx="1" fill="rgba(217,79,79,0.2)" stroke="#D94F4F" stroke-width="0.5"/>
+          <rect x="20" y="14" width="8" height="12" rx="1" fill="rgba(217,79,79,0.2)" stroke="#D94F4F" stroke-width="0.5"/>
+          <!-- Exhaust lines -->
+          <line x1="45" y1="15" x2="55" y2="12" stroke="#D94F4F" stroke-width="0.8" opacity="0.5"/>
+          <line x1="45" y1="20" x2="55" y2="20" stroke="#D94F4F" stroke-width="0.8" opacity="0.5"/>
+          <line x1="45" y1="25" x2="55" y2="28" stroke="#D94F4F" stroke-width="0.8" opacity="0.5"/>
+          <!-- Flame -->
+          <path d="M 15 10 Q 12 2 15 -5 Q 18 2 22 -2 Q 20 5 22 10" fill="#D94F4F" opacity="0.5"/>
+          <path d="M 17 10 Q 16 5 18 0 Q 20 5 20 10" fill="#FFB74D" opacity="0.6"/>
+        </g>
+        <text x="125" y="365" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="13" font-weight="700" fill="#fff">Gas Peaker</text>
+        <text x="125" y="383" text-anchor="middle" font-family="Lato,sans-serif" font-size="10" fill="#D94F4F">80–200 MW</text>
+      </g>
+
+      <!-- ═══════════════ CENTER: PRIVATE SUBSTATION (hub) ═══════════════ -->
+      <g>
+        <rect class="node-asset" x="340" y="175" width="180" height="105" rx="14" fill="rgba(8,8,8,0.85)" stroke="#009CB8" stroke-width="3"/>
+        <!-- Substation / transformer icon -->
+        <g transform="translate(375,198)">
+          <!-- HV transformer symbol -->
+          <circle cx="20" cy="18" r="10" fill="none" stroke="#009CB8" stroke-width="1.5"/>
+          <circle cx="38" cy="18" r="10" fill="none" stroke="#009CB8" stroke-width="1.5"/>
+          <!-- Busbar lines -->
+          <line x1="5" y1="18" x2="10" y2="18" stroke="#009CB8" stroke-width="1.5"/>
+          <line x1="48" y1="18" x2="55" y2="18" stroke="#009CB8" stroke-width="1.5"/>
+          <!-- Ground -->
+          <line x1="29" y1="30" x2="29" y2="40" stroke="#009CB8" stroke-width="1"/>
+          <line x1="23" y1="40" x2="35" y2="40" stroke="#009CB8" stroke-width="1"/>
+          <line x1="25" y1="43" x2="33" y2="43" stroke="#009CB8" stroke-width="0.8" opacity="0.6"/>
+          <line x1="27" y1="46" x2="31" y2="46" stroke="#009CB8" stroke-width="0.6" opacity="0.4"/>
+        </g>
+        <text x="430" y="250" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="13" font-weight="700" fill="#fff">Private Substation</text>
+        <text x="430" y="268" text-anchor="middle" font-family="Lato,sans-serif" font-size="10" fill="#009CB8">Central Distribution Hub</text>
+      </g>
+
+      <!-- BESS / Battery Storage (above substation) -->
+      <g>
+        <rect class="node-asset" x="360" y="50" width="140" height="90" rx="12" fill="rgba(8,8,8,0.75)" stroke="#2ECC71" stroke-width="2"/>
+        <!-- Battery icon -->
+        <g transform="translate(400,72)">
+          <rect x="0" y="5" width="20" height="38" rx="3" fill="none" stroke="#2ECC71" stroke-width="1.5"/>
+          <rect x="5" y="0" width="10" height="4" rx="1" fill="#2ECC71" opacity="0.6"/>
+          <rect x="4" y="28" width="12" height="6" fill="#2ECC71" opacity="0.8"/>
+          <rect x="4" y="20" width="12" height="6" fill="#2ECC71" opacity="0.5"/>
+          <rect x="4" y="12" width="12" height="6" fill="#2ECC71" opacity="0.25"/>
+          <!-- Charge arrows -->
+          <text x="28" y="18" font-family="Montserrat,sans-serif" font-size="9" fill="#2ECC71" opacity="0.6">&#x21C5;</text>
+        </g>
+        <text x="430" y="116" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" font-weight="700" fill="#fff">BESS</text>
+        <text x="430" y="132" text-anchor="middle" font-family="Lato,sans-serif" font-size="10" fill="#2ECC71">4–8 GWh</text>
+      </g>
+
+      <!-- BESS ↔ arrows label -->
+      <text x="460" y="168" font-family="Lato,sans-serif" font-size="8" fill="#2ECC71" opacity="0.6">charge / discharge</text>
+
+      <!-- ═══════════════ RIGHT: DATA CENTRE CAMPUS ═══════════════ -->
+      <g>
+        <rect x="730" y="130" width="200" height="195" rx="16" fill="rgba(8,8,8,0.85)" stroke="#009CB8" stroke-width="3" filter="url(#glowStrong)"/>
+        <!-- Server rack array -->
+        <g opacity="0.6" transform="translate(770,160)">
+          <rect x="0" y="0" width="16" height="60" rx="2" fill="none" stroke="#009CB8" stroke-width="1"/>
+          <line x1="8" y1="5" x2="8" y2="55" stroke="#009CB8" stroke-width="0.4" opacity="0.5"/>
+          <rect x="5" y="8" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="5" y="15" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="5" y="22" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="5" y="29" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="22" y="0" width="16" height="60" rx="2" fill="none" stroke="#009CB8" stroke-width="1"/>
+          <rect x="27" y="8" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="27" y="15" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="27" y="22" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="27" y="29" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="44" y="0" width="16" height="60" rx="2" fill="none" stroke="#009CB8" stroke-width="1"/>
+          <rect x="49" y="8" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="49" y="15" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="49" y="22" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="49" y="29" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="66" y="0" width="16" height="60" rx="2" fill="none" stroke="#009CB8" stroke-width="1"/>
+          <rect x="71" y="8" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="71" y="15" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="71" y="22" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <rect x="71" y="29" width="6" height="2" fill="#009CB8" opacity="0.3"/>
+          <!-- Status LEDs -->
+          <circle cx="3" cy="50" r="1.5" fill="#2ECC71"/>
+          <circle cx="25" cy="50" r="1.5" fill="#2ECC71"/>
+          <circle cx="47" cy="50" r="1.5" fill="#2ECC71"/>
+          <circle cx="69" cy="50" r="1.5" fill="#009CB8"/>
+        </g>
+        <text x="830" y="260" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="15" font-weight="800" fill="#fff" letter-spacing="1">DATA CENTRE</text>
+        <text x="830" y="278" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="15" font-weight="800" fill="#fff" letter-spacing="1">CAMPUS</text>
+        <text x="830" y="300" text-anchor="middle" font-family="Lato,sans-serif" font-size="11" fill="#009CB8">200+ MW capacity</text>
+      </g>
+
+      <!-- Power trunk label (centered in 80px gap between EMS and DC) -->
+      <text x="690" y="190" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#009CB8" letter-spacing="1.5" opacity="0.6">MAIN</text>
+      <text x="690" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#009CB8" letter-spacing="1.5" opacity="0.6">POWER</text>
+      <text x="690" y="210" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" font-weight="700" fill="#009CB8" letter-spacing="1.5" opacity="0.6">TRUNK</text>
+
+      <!-- ═══════════════ GRID CONNECTION (far right, below DC Campus) ═══════════════ -->
+      <g opacity="0.55">
+        <rect x="770" y="345" width="200" height="80" rx="10" fill="rgba(8,8,8,0.6)" stroke="#E8A838" stroke-width="1.5" stroke-dasharray="4,3"/>
+        <!-- Pylon icon -->
+        <g transform="translate(790,355)">
+          <line x1="15" y1="5" x2="15" y2="40" stroke="#E8A838" stroke-width="1.2"/>
+          <line x1="5" y1="12" x2="25" y2="12" stroke="#E8A838" stroke-width="1"/>
+          <line x1="8" y1="22" x2="22" y2="22" stroke="#E8A838" stroke-width="0.8"/>
+          <line x1="5" y1="12" x2="0" y2="8" stroke="#E8A838" stroke-width="0.8"/>
+          <line x1="25" y1="12" x2="30" y2="8" stroke="#E8A838" stroke-width="0.8"/>
+        </g>
+        <text x="845" y="375" font-family="Montserrat,sans-serif" font-size="12" font-weight="700" fill="#E8A838">National Grid</text>
+        <text x="845" y="393" font-family="Lato,sans-serif" font-size="9" fill="#E8A838" opacity="0.7">Supplementary + Export</text>
+      </g>
+
+      <!-- ═══════════════ EMS COORDINATION LAYER (vertical box between Substation and DC Campus) ═══════════════ -->
+      <g>
+        <!-- EMS box: gradient teal fill, dashed border, software/intelligence layer style -->
+        <defs>
+          <linearGradient id="emsGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#009CB8;stop-opacity:0.12"/>
+            <stop offset="100%" style="stop-color:#005B6C;stop-opacity:0.08"/>
+          </linearGradient>
+        </defs>
+        <rect x="540" y="155" width="110" height="150" rx="10" fill="url(#emsGradient)" stroke="#009CB8" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.85"/>
+
+        <!-- Dashboard mini indicators inside EMS -->
+        <g style="animation: emsPulse 2s ease-in-out infinite;" transform="translate(565,172)">
+          <!-- Mini chart bars -->
+          <rect x="0" y="14" width="3" height="6" fill="#009CB8" opacity="0.6"/>
+          <rect x="5" y="10" width="3" height="10" fill="#009CB8" opacity="0.7"/>
+          <rect x="10" y="8" width="3" height="12" fill="#009CB8" opacity="0.8"/>
+          <rect x="15" y="11" width="3" height="9" fill="#009CB8" opacity="0.6"/>
+          <!-- Gauge circle -->
+          <circle cx="30" cy="12" r="6" fill="none" stroke="#009CB8" stroke-width="0.8" opacity="0.5"/>
+          <path d="M 30 7 A 5 5 0 0 1 35 12" fill="none" stroke="#009CB8" stroke-width="1.5" opacity="0.7"/>
+        </g>
+
+        <!-- EMS label -->
+        <text x="595" y="226" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="11" font-weight="700" fill="#009CB8">EMS</text>
+        <!-- EMS subtitle -->
+        <text x="595" y="240" text-anchor="middle" font-family="Lato,sans-serif" font-size="7.5" fill="#009CB8" opacity="0.7">Orchestration</text>
+        <text x="595" y="248" text-anchor="middle" font-family="Lato,sans-serif" font-size="7.5" fill="#009CB8" opacity="0.7">Layer</text>
+
+        <!-- Annotation: dispatch info (compact, inside box) -->
+        <text x="595" y="266" text-anchor="middle" font-family="Lato,sans-serif" font-size="7" fill="#009CB8" opacity="0.55">Dispatch &amp;</text>
+        <text x="595" y="276" text-anchor="middle" font-family="Lato,sans-serif" font-size="7" fill="#009CB8" opacity="0.55">Optimization</text>
+        <text x="595" y="290" text-anchor="middle" font-family="Lato,sans-serif" font-size="6" fill="#fff" opacity="0.35">Market Access</text>
+      </g>
+
+      <!-- ═══════════════ ANNOTATIONS (top-right corner) ═══════════════ -->
+      <g transform="translate(870,28)">
+        <circle cx="0" cy="0" r="3.5" fill="#009CB8"/>
+        <text x="12" y="4" font-family="Lato,sans-serif" font-size="10" font-weight="600" fill="#fff">60–80% self-generated</text>
+
+        <circle cx="0" cy="22" r="3.5" fill="#2ECC71"/>
+        <text x="12" y="26" font-family="Lato,sans-serif" font-size="10" font-weight="600" fill="#fff">4–8 hr peak shaving</text>
+
+        <circle cx="0" cy="44" r="3.5" fill="#D94F4F"/>
+        <text x="12" y="48" font-family="Lato,sans-serif" font-size="10" font-weight="600" fill="#fff">Gas peaker backup</text>
+
+        <circle cx="0" cy="66" r="3.5" fill="#E8A838"/>
+        <text x="12" y="70" font-family="Lato,sans-serif" font-size="10" font-weight="600" fill="#fff">Grid supplement &lt;30%</text>
+      </g>
+
+    </svg>
+  </div>
+
+  <div class="stat-cards-row glass" style="margin-top:8px;">
+    <div class="stat-card glass-card">
+      <div class="stat-label">Owned Generation</div>
+      <div class="stat-value">60–80%</div>
+      <div style="font-size:0.7rem; color:var(--pale-teal); margin-top:4px;">of DC load</div>
+    </div>
+    <div class="stat-card glass-card">
+      <div class="stat-label">BESS Duration</div>
+      <div class="stat-value">4–8 hrs</div>
+      <div style="font-size:0.7rem; color:var(--pale-teal); margin-top:4px;">storage capacity</div>
+    </div>
+    <div class="stat-card glass-card">
+      <div class="stat-label">Firmness Target</div>
+      <div class="stat-value">99.99%</div>
+      <div style="font-size:0.7rem; color:var(--pale-teal); margin-top:4px;">uptime guarantee</div>
+    </div>
+    <div class="stat-card glass-card">
+      <div class="stat-label">Grid Share</div>
+      <div class="stat-value">&lt;30%</div>
+      <div style="font-size:0.7rem; color:var(--pale-teal); margin-top:4px;">supplementary only</div>
+    </div>
+  </div>
+
+  <span class="page-number">4</span>
+</div>
+
+<!-- ============================= SLIDE 3C: THE ECONOMICS OF INTEGRATION ============================= -->
+<div class="slide slide-soft">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">The Core Thesis</div>
+  <h1 class="slide-title">The Economics of Integration</h1>
+  <div class="slide-subtitle">The Exus Energy Island model delivers a 58% cost advantage, 3x faster delivery, and 85% revenue certainty — the three metrics that dominate hyperscaler procurement decisions.</div>
+
+  <h3 style="font-family:'Montserrat',sans-serif; font-size:1.1rem; font-weight:700; color:var(--deep-navy); margin-top:20px; margin-bottom:16px;">Horizontal Metric Comparison</h3>
+
+  <div class="metrics-bars">
+    <div class="metric-bar-row">
+      <div class="metric-name">Energy Cost</div>
+      <div class="metric-bar-container">
+        <div class="metric-bar metric-trad" style="width:100%;">Traditional 100%</div>
+        <div class="metric-bar metric-exus" style="width:42%;">Exus 42%</div>
+      </div>
+      <div class="metric-value"><strong style="color:var(--green-accent);">58% savings</strong></div>
+    </div>
+    <div class="metric-bar-row">
+      <div class="metric-name">Speed to Power</div>
+      <div class="metric-bar-container">
+        <div class="metric-bar metric-trad" style="width:100%;">Traditional 36-60 mo</div>
+        <div class="metric-bar metric-exus" style="width:40%;">Exus 18-24 mo</div>
+      </div>
+      <div class="metric-value"><strong style="color:var(--green-accent);">3x faster</strong></div>
+    </div>
+    <div class="metric-bar-row">
+      <div class="metric-name">Grid Independence</div>
+      <div class="metric-bar-container">
+        <div class="metric-bar metric-trad" style="width:10%;">Traditional 10%</div>
+        <div class="metric-bar metric-exus" style="width:70%;">Exus 70%</div>
+      </div>
+      <div class="metric-value"><strong style="color:var(--green-accent);">BTM generation</strong></div>
+    </div>
+    <div class="metric-bar-row">
+      <div class="metric-name">Revenue Certainty</div>
+      <div class="metric-bar-container">
+        <div class="metric-bar metric-trad" style="width:40%;">Traditional 40%</div>
+        <div class="metric-bar metric-exus" style="width:85%;">Exus 85%</div>
+      </div>
+      <div class="metric-value"><strong style="color:var(--green-accent);">contracted + tolling</strong></div>
+    </div>
+    <div class="metric-bar-row">
+      <div class="metric-name">Curtailment Risk</div>
+      <div class="metric-bar-container">
+        <div class="metric-bar metric-trad" style="width:85%;">Traditional high</div>
+        <div class="metric-bar metric-exus" style="width:8%;">Exus near-zero</div>
+      </div>
+      <div class="metric-value"><strong style="color:var(--green-accent);">dispatchable</strong></div>
+    </div>
+  </div>
+
+  <h3 style="font-family:'Montserrat',sans-serif; font-size:1.1rem; font-weight:700; color:var(--deep-navy); margin-top:32px; margin-bottom:16px;">Power Deployment Timeline</h3>
+
+  <div class="timeline-comparison">
+    <div class="timeline-row">
+      <div class="timeline-label">Traditional</div>
+      <div class="timeline-bar timeline-trad">
+        <span style="position:absolute; left:8%; font-size:0.65rem;">Grid App</span>
+        <span style="position:absolute; left:32%; font-size:0.65rem;">Queue</span>
+        <span style="position:absolute; left:75%; font-size:0.65rem;">Connection</span>
+        <div class="timeline-badge">~10 years</div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-label">Exus Model</div>
+      <div class="timeline-bar timeline-exus">
+        <span style="position:absolute; left:12%; font-size:0.65rem;">Design</span>
+        <span style="position:absolute; left:45%; font-size:0.65rem;">Build</span>
+        <span style="position:absolute; left:80%; font-size:0.65rem;">Live</span>
+        <div class="timeline-badge">~24 months</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="economics-callout">
+    <strong>The €1bn annual cost advantage on a 1 GW campus is the primary driver of project economics. For hyperscalers, this margin translates directly to competitive positioning in AI training and inference workloads. The speed and grid independence components are enablers; cost is the close. Exus's control of the energy value chain is what makes this cost advantage defensible and repeatable.</strong>
+  </div>
+
+  <span class="page-number">5</span>
+</div>
+
+<!-- ============================= SLIDE 5B: ED PIPELINE ============================= -->
+<div class="slide slide-dark">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">Development Portfolio</div>
+  <h1 class="slide-title">The ED Pipeline: 3.3 GW Across Four Sites</h1>
+  <div class="slide-subtitle">Four data centre campuses at different development stages, each anchored by behind-the-meter energy infrastructure.</div>
+
+  <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:20px; margin: 30px 0;">
+    <!-- Card 1: Setúbal, Portugal -->
+    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px;">
+      <div style="border-left: 3px solid #009CB8; padding-left: 12px; margin-bottom: 12px;">
+        <div style="font-family:'Montserrat',sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #009CB8; margin-bottom: 4px;">Setúbal</div>
+        <div style="font-family:'Montserrat',sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px;">Portugal</div>
+      </div>
+      <div style="font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 16px;">
+        <p style="margin-bottom: 8px;"><strong>Capacity:</strong> 500 MW</p>
+        <p style="margin-bottom: 8px;"><strong>Status:</strong> Grid bond posted (€21.1M)</p>
+        <p><strong>Grid:</strong> 120/360/600 MVA phased</p>
+      </div>
+      <div style="background: rgba(0,156,184,0.2); border-radius: 8px; padding: 12px; font-size: 0.75rem; font-weight: 700; color: #CDEDEF; text-align: center;">€21.1M grid bond secured</div>
+    </div>
+
+    <!-- Card 2: Bełchatów, Poland -->
+    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px;">
+      <div style="border-left: 3px solid #009CB8; padding-left: 12px; margin-bottom: 12px;">
+        <div style="font-family:'Montserrat',sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #009CB8; margin-bottom: 4px;">Bełchatów</div>
+        <div style="font-family:'Montserrat',sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px;">Poland</div>
+      </div>
+      <div style="font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 16px;">
+        <p style="margin-bottom: 8px;"><strong>Capacity:</strong> 500 MW</p>
+        <p style="margin-bottom: 8px;"><strong>Status:</strong> Grid connection in progress</p>
+        <p><strong>Grid:</strong> PSE 400/220kV bridge option</p>
+      </div>
+      <div style="background: rgba(0,156,184,0.2); border-radius: 8px; padding: 12px; font-size: 0.75rem; font-weight: 700; color: #CDEDEF; text-align: center;">220kV bridge to ~2031</div>
+    </div>
+
+    <!-- Card 3: Hohe Börde, Germany -->
+    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px;">
+      <div style="border-left: 3px solid #009CB8; padding-left: 12px; margin-bottom: 12px;">
+        <div style="font-family:'Montserrat',sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #009CB8; margin-bottom: 4px;">Hohe Börde</div>
+        <div style="font-family:'Montserrat',sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px;">Germany</div>
+      </div>
+      <div style="font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 16px;">
+        <p style="margin-bottom: 8px;"><strong>Capacity:</strong> ~500 MW</p>
+        <p style="margin-bottom: 8px;"><strong>Status:</strong> Land secured, development active</p>
+        <p><strong>DevEx:</strong> €8.8M committed (2026-27)</p>
+      </div>
+      <div style="background: rgba(0,156,184,0.2); border-radius: 8px; padding: 12px; font-size: 0.75rem; font-weight: 700; color: #CDEDEF; text-align: center;">€8.8M DevEx committed</div>
+    </div>
+
+    <!-- Card 4: Valeon, UK -->
+    <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px;">
+      <div style="border-left: 3px solid #E8A838; padding-left: 12px; margin-bottom: 12px;">
+        <div style="font-family:'Montserrat',sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #E8A838; margin-bottom: 4px;">Valeon</div>
+        <div style="font-family:'Montserrat',sans-serif; font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 8px;">UK (Devon)</div>
+      </div>
+      <div style="font-size: 0.85rem; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 16px;">
+        <p style="margin-bottom: 8px;"><strong>Capacity:</strong> 1.8 GW</p>
+        <p style="margin-bottom: 8px;"><strong>Status:</strong> Option under evaluation</p>
+        <p><strong>Grid:</strong> CUSC bilateral agreements</p>
+      </div>
+      <div style="background: rgba(232,168,56,0.2); border-radius: 8px; padding: 12px; font-size: 0.75rem; font-weight: 700; color: #E8A838; text-align: center;">Target Q4 2030 energisation</div>
+    </div>
+  </div>
+
+  <div style="background: rgba(0,156,184,0.1); border-left: 3px solid var(--teal-core); border-radius: 8px; padding: 16px 20px; margin-top: 24px; font-size: 0.9rem; line-height: 1.65; color: rgba(255,255,255,0.85);">
+    <strong style="color: var(--amber);">Total pipeline enterprise value at entitled land stage:</strong> €1.3bn+ (benchmark: €0.5M/MW, validated by Solaria SLR.MC market pricing of 3.4 GW DC pipeline). Stage 1 DevEx yields 40–200× theoretical exit multiples.
+  </div>
+
+  <span class="page-number">6</span>
+</div>
+
+<!-- ============================= SLIDE 7: COMPETITIVE MATRIX (RENUMBERED FROM 4) ============================= -->
+<div class="slide">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">Competitive Positioning</div>
+  <h1 class="slide-title">Capability Matrix: 300 MW+ Hyperscale DC Market</h1>
+  <div class="slide-subtitle">Only Exus combines all five capabilities required for 300 MW+ hyperscale data centre energy delivery. No other European player operates across the full stack.</div>
+
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th style="min-width:150px;">Player Type</th>
+        <th>Power Control</th>
+        <th>Speed to Power</th>
+        <th>Infra Capability</th>
+        <th>Single Counterparty</th>
+        <th>Energy Cost Edge</th>
+        <th style="min-width:200px;">Key Gap</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>DC Operators<br><span style="font-weight:400;font-size:0.7rem;color:var(--med-gray)">Equinix · Digital Realty · CyrusOne</span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-partial"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td>Grid-dependent, no energy cost edge</td>
+      </tr>
+      <tr>
+        <td>Pure IPPs / Utilities<br><span style="font-weight:400;font-size:0.7rem;color:var(--med-gray)">RWE · Enel · Lightsource BP</span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-partial"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-partial"></span></td>
+        <td>No infrastructure delivery capability</td>
+      </tr>
+      <tr>
+        <td>Hyperscalers<br><span style="font-weight:400;font-size:0.7rem;color:var(--med-gray)">Microsoft · Google · Meta · AWS</span></td>
+        <td><span class="dot dot-partial"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-partial"></span></td>
+        <td>Self-serve only, 18–36mo timelines</td>
+      </tr>
+      <tr>
+        <td>Real Estate / Powered Land<br><span style="font-weight:400;font-size:0.7rem;color:var(--med-gray)">ACS · Goodman · STACK</span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-partial"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td>No integrated energy; land-only play</td>
+      </tr>
+      <tr>
+        <td>Neoclouds<br><span style="font-weight:400;font-size:0.7rem;color:var(--med-gray)">CoreWeave · Lambda · Nebius</span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td><span class="dot dot-weak"></span></td>
+        <td>Fragile supply chain, no owned assets</td>
+      </tr>
+      <tr class="row-exus">
+        <td>Exus Digital<br><span style="font-weight:400;font-size:0.7rem;color:var(--teal-core)">Integrated Platform</span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td><span class="dot dot-strong"></span></td>
+        <td>Integrated platform: land + power + grid</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="legend-row">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--teal-core)"></div> Strong</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div> Partial</div>
+    <div class="legend-item"><div class="legend-dot" style="background:transparent; border:2px solid var(--light-border)"></div> Weak / None</div>
+  </div>
+  <span class="page-number">7</span>
+</div>
+
+<!-- ============================= SLIDE 8: LANDSCAPE MAP (RENUMBERED FROM 5) ============================= -->
+<div class="slide">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">Competitive Landscape</div>
+  <h1 class="slide-title">Where the Key Players Sit</h1>
+  <div class="slide-subtitle">Exus occupies a unique position: deep energy capability combined with digital infrastructure delivery. Pure-play operators cluster in the lower-left; energy companies in the upper-left. No other player bridges both.</div>
+
+  <div class="landscape-container">
+    <!-- Axes built in CSS -->
+    <div class="landscape-axis-x"></div>
+    <div class="landscape-axis-y"></div>
+
+    <!-- Quadrant labels -->
+    <div class="quadrant-label q-tl">Energy-Only Players</div>
+    <div class="quadrant-label q-tr">Full-Stack Integrated</div>
+    <div class="quadrant-label q-bl">Commodity Participants</div>
+    <div class="quadrant-label q-br">DC-Only Developers</div>
+
+    <!-- Highlight zone for integrated players -->
+    <div class="highlight-zone" style="top:50px; right:30px; width:360px; height:280px;">
+      <div class="zone-label">Integrated BTM + Powered Land</div>
+    </div>
+
+    <!-- INTEGRATED PLAYERS (top-right) -->
+    <div class="player-bubble bubble-integrated" style="width:72px; height:72px; font-size:0.6rem; top:105px; right:190px;">
+      SB Energy
+      <div class="bubble-label">SB Energy</div>
+      <div class="bubble-sublabel">15+ GW pipeline · Full-stack</div>
+      <div class="tooltip">SB Energy (SoftBank) · 3 GW operating, 15+ GW pipeline<br>Full BTM solar+BESS+gas · Stargate 1.2 GW DC<br>Most comparable to EXUS model</div>
+    </div>
+
+    <div class="player-bubble bubble-integrated" style="width:64px; height:64px; font-size:0.55rem; top:125px; right:90px;">
+      Intersect<br>Power
+      <div class="bubble-label">Intersect Power</div>
+      <div class="bubble-sublabel">Acquired by Google · $4.75bn</div>
+      <div class="tooltip">Intersect Power (→ Google) · 10.8 GW pipeline<br>Microgrid + DC co-location model<br>2.2 GW solar, 2.4 GWh BESS</div>
+    </div>
+
+    <div class="player-bubble bubble-exus" style="width:140px; height:140px; font-size:0.65rem; top:60px; right:250px;">
+      EXUS
+      <div class="bubble-label" style="color:var(--teal-core); font-size:0.75rem;">EXUS</div>
+      <div class="bubble-sublabel" style="color:var(--teal-dark);">Full-stack platform</div>
+      <div class="tooltip">EXUS (Europe) · 4.1 GW ER + 3.4 GW ED pipeline<br>Industrial Solutions orchestrator · BTM architecture<br>Only integrated player focused on Europe</div>
+    </div>
+
+    <div class="player-bubble bubble-integrated" style="width:48px; height:48px; font-size:0.5rem; top:160px; right:60px;">
+      Crusoe
+      <div class="bubble-label">Crusoe Energy</div>
+      <div class="bubble-sublabel">Energy-first · 45 GW pipeline</div>
+      <div class="tooltip">Crusoe Energy · 3.4 GW power secured<br>45 GW pipeline · Energy-first site selection<br>Modular AI factories at stranded power</div>
+    </div>
+
+    <!-- HOLDING-LEVEL INTEGRATED (mid-right area) -->
+    <div class="player-bubble bubble-integrated" style="width:60px; height:60px; font-size:0.5rem; top:210px; right:200px; opacity:0.7;">
+      Brook-<br>field
+      <div class="bubble-label">Brookfield</div>
+      <div class="bubble-sublabel">$100bn AI program · Separate ops</div>
+      <div class="tooltip">Brookfield · Renewables + DC (Data4, Compass)<br>Vertically integrated at holding level<br>Operationally separate business units</div>
+    </div>
+
+    <!-- ENERGY PLAYERS (top-left area) -->
+    <div class="player-bubble bubble-energy" style="width:56px; height:56px; font-size:0.5rem; top:120px; left:150px;">
+      AES
+      <div class="bubble-label">AES Corp.</div>
+      <div class="bubble-sublabel">11.8 GW signed · Utility pivot</div>
+      <div class="tooltip">AES Corporation · Being acquired GIP/EQT $33.4bn<br>11.8 GW signed with tech · No DC development<br>Utility pivoting to hyperscale power supply</div>
+    </div>
+
+    <div class="player-bubble bubble-energy" style="width:50px; height:50px; font-size:0.5rem; top:155px; left:240px;">
+      RWE
+      <div class="bubble-label">RWE</div>
+      <div class="bubble-sublabel">~10 GW US · $20bn expansion</div>
+      <div class="tooltip">RWE · ~10 GW US portfolio<br>$20bn planned US investment<br>Gas peakers + renewables for DC, no DC ops</div>
+    </div>
+
+    <div class="player-bubble bubble-energy" style="width:52px; height:52px; font-size:0.5rem; top:85px; left:220px;">
+      Total<br>Energies
+      <div class="bubble-label">TotalEnergies</div>
+      <div class="bubble-sublabel">"Clean Firm Power" model</div>
+      <div class="tooltip">TotalEnergies · "Clean Firm Power" for DCs<br>Solar+wind+BESS+gas package<br>Google 1 GW PPA + 1.5 GW DC co-location</div>
+    </div>
+
+    <div class="player-bubble bubble-energy" style="width:44px; height:44px; font-size:0.45rem; top:105px; left:120px;">
+      Enel
+      <div class="bubble-label">Enel GP</div>
+      <div class="bubble-sublabel">68 GW global · BtM services</div>
+      <div class="tooltip">Enel Green Power · 68 GW globally<br>BtM battery storage for industrial<br>No DC development strategy</div>
+    </div>
+
+    <div class="player-bubble bubble-energy" style="width:42px; height:42px; font-size:0.45rem; top:175px; left:110px;">
+      LSbp
+      <div class="bubble-label">Lightsource BP</div>
+      <div class="bubble-sublabel">58 GW pipeline · Pure renewables</div>
+      <div class="tooltip">Lightsource BP · 58 GW pipeline<br>Pure utility-scale renewables developer<br>No DC integration, no BTM</div>
+    </div>
+
+    <!-- DC OPERATORS (bottom-right) -->
+    <div class="player-bubble bubble-dc" style="width:56px; height:56px; font-size:0.5rem; bottom:120px; right:100px;">
+      Equinix
+      <div class="bubble-label">Equinix</div>
+      <div class="bubble-sublabel">268 DCs · 96% renewable PPAs</div>
+      <div class="tooltip">Equinix · 268 facilities globally<br>96% renewable via PPAs · No owned generation<br>Bloom Energy fuel cells (100 MW) for backup only</div>
+    </div>
+
+    <div class="player-bubble bubble-dc" style="width:50px; height:50px; font-size:0.45rem; bottom:90px; right:180px;">
+      Digital<br>Realty
+      <div class="bubble-label">Digital Realty</div>
+      <div class="bubble-sublabel">185+ DCs · PPA-dependent</div>
+      <div class="tooltip">Digital Realty · 185+ facilities<br>1.5 GW renewable contracts (PPAs)<br>Sophisticated procurement, not energy owner</div>
+    </div>
+
+    <div class="player-bubble bubble-dc" style="width:44px; height:44px; font-size:0.42rem; bottom:140px; right:260px;">
+      STACK
+      <div class="bubble-label">STACK Infra</div>
+      <div class="bubble-sublabel">Powered land · External energy</div>
+      <div class="tooltip">STACK Infrastructure · Powered land concept<br>But energy sourced externally via PPAs<br>No owned generation</div>
+    </div>
+
+    <div class="player-bubble bubble-dc" style="width:42px; height:42px; font-size:0.42rem; bottom:80px; right:280px;">
+      Vntg
+      <div class="bubble-label">Vantage</div>
+      <div class="bubble-sublabel">BtM partnerships only</div>
+      <div class="tooltip">Vantage DC · Hyperscale operator<br>VoltaGrid microgrids partnership (1 GW+)<br>Third-party BtM, no owned generation</div>
+    </div>
+
+    <div class="player-bubble bubble-dc" style="width:38px; height:38px; font-size:0.42rem; bottom:130px; right:170px;">
+      Edge
+      <div class="bubble-label">EdgeConneX</div>
+      <div class="bubble-sublabel">80+ DCs · Green focus</div>
+      <div class="tooltip">EdgeConneX · 80+ DCs globally<br>100% renewable procurement<br>AI-driven hourly matching, not energy owner</div>
+    </div>
+
+    <!-- NEOCLOUDS (bottom-left) -->
+    <div class="player-bubble bubble-neocloud" style="width:46px; height:46px; font-size:0.45rem; bottom:100px; left:170px;">
+      Core<br>Weave
+      <div class="bubble-label">CoreWeave</div>
+      <div class="bubble-sublabel">590 MW leased · GPUaaS</div>
+      <div class="tooltip">CoreWeave · 590 MW (leased from colos)<br>Pure GPU-as-a-service · No energy ownership<br>$34bn off-balance-sheet leases</div>
+    </div>
+
+    <div class="player-bubble bubble-neocloud" style="width:40px; height:40px; font-size:0.42rem; bottom:80px; left:240px;">
+      Nebius
+      <div class="bubble-label">Nebius</div>
+      <div class="bubble-sublabel">800 MW target · Hybrid</div>
+      <div class="tooltip">Nebius · 800 MW-1 GW target by 2026<br>Building owned DCs with power planning<br>$6B+ cash, hybrid ownership model</div>
+    </div>
+
+    <div class="player-bubble bubble-neocloud" style="width:36px; height:36px; font-size:0.42rem; bottom:120px; left:130px;">
+      Lmb
+      <div class="bubble-label">Lambda</div>
+      <div class="bubble-sublabel">Flexible · On-prem hybrid</div>
+      <div class="tooltip">Lambda Labs · GPU cloud + on-prem<br>Flexible across power environments<br>No owned infrastructure</div>
+    </div>
+  </div>
+
+  <div class="legend-row">
+    <div class="legend-item"><div class="legend-dot" style="background:linear-gradient(135deg, var(--teal-core), var(--teal-deeper)); border:2px solid var(--amber);"></div> Integrated Energy + DC</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div> Energy-Focused (no DC ops)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--med-gray)"></div> DC Operator (no owned energy)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#6C5CE7"></div> Neocloud (leased infra)</div>
+  </div>
+
+  <span class="page-number">8</span>
+</div>
+
+<!-- ============================= SLIDE 9: SB ENERGY COMPARISON (RENUMBERED FROM 6) ============================= -->
+<div class="slide slide-soft">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">Global Context</div>
+  <h1 class="slide-title">EXUS in Global Context: The SB Energy Parallel</h1>
+  <div class="slide-subtitle">SB Energy (SoftBank) is the closest global comparable — but focused on the US and extending through to full DC operations. Exus is the European equivalent, focused up to powered land.</div>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th style="width:22%;">Dimension</th>
+        <th style="width:26%;">SB Energy (US)</th>
+        <th style="width:26%;">EXUS (Europe)</th>
+        <th style="width:26%;">Key Difference</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Scope</strong></td>
+        <td>Full end-to-end: energy &rarr; DC construction &rarr; DC operations (acquired Studio 151)</td>
+        <td>Energy &rarr; powered land &rarr; BTM architecture. Does not build/operate the DC itself</td>
+        <td>Exus focuses up to powered land delivery; SB Energy extends through DC operations</td>
+      </tr>
+      <tr>
+        <td><strong>Energy Portfolio</strong></td>
+        <td>3 GW operating solar, 15+ GW pipeline, 12 GWh+ BESS, gas (9.2 GW Ohio)</td>
+        <td>4.1 GW owned across 6 markets, 3.3 GW managed, multi-tech (solar, wind, BESS, gas)</td>
+        <td>Comparable operating scale; Exus more diversified across technologies and geographies</td>
+      </tr>
+      <tr>
+        <td><strong>DC Pipeline</strong></td>
+        <td>Stargate 1.2 GW (OpenAI anchor tenant), additional campuses planned</td>
+        <td>~3.4 GW across 4 projects, 4 countries (Setubal, Belchat&oacute;w, Hohe B&ouml;rde, Valeon)</td>
+        <td>Exus has broader geographic spread across Europe; SB Energy concentrated in Texas</td>
+      </tr>
+      <tr>
+        <td><strong>BTM Approach</strong></td>
+        <td><span class="badge badge-yes">Full BTM</span> Solar + BESS co-located with DC campus</td>
+        <td><span class="badge badge-yes">Full BTM</span> "Energy Island" &mdash; solar, wind, BESS, gas, substation around DC perimeter</td>
+        <td>Exus adds Industrial Solutions orchestration layer across 4 supply sources</td>
+      </tr>
+      <tr>
+        <td><strong>Backing</strong></td>
+        <td>SoftBank Group; $1B equity from OpenAI + SoftBank (Jan 2026)</td>
+        <td>Partners Group (since Nov 2023); independent platform with own capital recycling</td>
+        <td>SB Energy depends on SoftBank capital; Exus self-finances via ER rotation</td>
+      </tr>
+      <tr>
+        <td><strong>Market</strong></td>
+        <td>US only (Texas primary, Ohio expansion)</td>
+        <td>Pan-European: Portugal, Poland, Germany, UK, Italy, Spain</td>
+        <td>Exus is the only player replicating this model across multiple European markets</td>
+      </tr>
+      <tr>
+        <td><strong>Integration Model</strong></td>
+        <td>Vertical: owns energy + builds DC + operates DC</td>
+        <td>Platform: owns energy + develops powered land + orchestrates energy solution for DC client</td>
+        <td>Exus is an energy orchestrator; SB Energy is a vertically integrated operator</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p>SB Energy's $1 billion raise from OpenAI and SoftBank for Stargate validates the model at US scale. Exus is executing the same playbook in Europe — with the advantage of an existing 4.1 GW renewable energy platform providing balance sheet support, grid access, and capital recycling that SB Energy must build from scratch.</p>
+  </div>
+  <span class="page-number">9</span>
+</div>
+
+<!-- ============================= SLIDE 10: FOUR SUPPLY LAYERS (RENUMBERED FROM 7) ============================= -->
+<div class="slide">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">The Operating Model</div>
+  <h1 class="slide-title">Four Supply Layers: The Exus Energy Architecture</h1>
+  <div class="slide-subtitle">The Exus model orchestrates power across four integrated supply layers to deliver firmness, cost control, and speed.</div>
+
+  <div class="layers-visual">
+    <div class="layer-bar layer-1">
+      <div class="layer-num">1</div>
+      <div class="layer-content">
+        <h4>Owned & Controlled BTM Assets</h4>
+        <p>Solar, wind, BESS, gas peaker — 60–80% of DC load. Exus Renewables develops, owns, and operates. Zero curtailment risk, full cost control, complete flexibility.</p>
+      </div>
+    </div>
+    <div class="layer-bar layer-2">
+      <div class="layer-num">2</div>
+      <div class="layer-content">
+        <h4>Firm Bilateral PPAs</h4>
+        <p>Long-term power purchase agreements from third-party generators (typically 5–15 GW contract portfolio). Provides firmness beyond BTM capacity. Negotiated at premium-protected rates.</p>
+      </div>
+    </div>
+    <div class="layer-bar layer-3">
+      <div class="layer-num">3</div>
+      <div class="layer-content">
+        <h4>Grid & Capacity Markets</h4>
+        <p>Supplementary grid access (post-queue acceleration via ER's TSO relationships). Capacity market participation for BESS and peaker. Revenue upside, secondary layer of firmness.</p>
+      </div>
+    </div>
+    <div class="layer-bar layer-4">
+      <div class="layer-num">4</div>
+      <div class="layer-content">
+        <h4>Energy Management System (EMS)</h4>
+        <p>Proprietary orchestration layer: real-time dispatch, forecast-based pre-positioning, market participation, curtailment avoidance. Single point of control for all layers. Competitive moat.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>The four-layer model is not theoretical — it is the operating architecture deployed at Hohe Börde and being scaled across the 3.4 GW ED pipeline. Each layer is independently valuable; the combination is unique to Exus in Europe.</p>
+  </div>
+
+  <span class="page-number">10</span>
+</div>
+
+<!-- ============================= SLIDE 11: SELF-REINFORCING FLYWHEEL (RESTORED FROM ORIGINAL) ============================= -->
+<div class="slide">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">Platform Value Creation</div>
+  <h1 class="slide-title">The Self-Reinforcing Flywheel</h1>
+  <div class="slide-subtitle">ER + ED creates four structural dependencies that would not exist in a standalone configuration.</div>
+
+  <div class="dep-grid">
+    <div class="dep-card">
+      <div class="dep-num">01</div>
+      <h4>Balance Sheet Support</h4>
+      <p>ED's competitive positioning begins with credible grid bonds. The EUR 21.1M bond for Setubal was underwritten by ER's contracted revenue base. Less than EUR 5M of ~EUR 30M deployed is drawn cash equity.</p>
+      <div class="dep-stat">EUR 21.1M grid bond</div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-num">02</div>
+      <h4>Energy Cost Advantage</h4>
+      <p>The 40–60% energy cost reduction is the direct output of Exus's proprietary TCO modelling and owned generation. For a 1 GW campus, this saves over €1bn/year vs. standard grid procurement.</p>
+      <div class="dep-stat">~58% cost reduction</div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-num">03</div>
+      <h4>Capital Recycling</h4>
+      <p>ER's develop-to-rotate model funds ED's DevEx. BESS established the develop-to-exit precedent; Skyward is the next rotation. Without ER, ED requires permanent external equity at higher cost.</p>
+      <div class="dep-stat">Self-financing engine</div>
+    </div>
+    <div class="dep-card">
+      <div class="dep-num">04</div>
+      <h4>Shock Absorption</h4>
+      <p>ED carries binary monetisation risk. ER's 4.1 GW asset base absorbs project-level failures. A standalone ED entity would be existentially exposed to a single early-stage failure.</p>
+      <div class="dep-stat">4.1 GW asset base</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>ER does not exist to supply ED. The portfolios were built on their own merits, for their own clients. What makes the combination valuable is the platform layer: balance sheet, TSO access, local teams, energy structuring capability, and capital recycling. Critically: ED carries binary monetization risk at the project level. A standalone ED entity would be existentially exposed to a single early-stage failure. The 4.1 GW ER asset base absorbs this risk, enabling the entire portfolio to survive project-level setbacks. This is not theoretical — it is the shock absorber that makes the ED strategy investable.</p>
+  </div>
+
+  <span class="page-number">11</span>
+</div>
+
+<!-- ============================= SLIDE 12: MARKET VALIDATION (RENUMBERED FROM 9) ============================= -->
+<div class="slide slide-teal">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">Transaction Evidence</div>
+  <h1 class="slide-title">The Market Is Validating This Model</h1>
+  <div class="slide-subtitle">Every major transaction in 2024–2026 confirms the premium for integrated energy-digital platforms.</div>
+
+  <div class="kpi-row" style="margin-bottom:30px;">
+    <div class="kpi-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15);">
+      <div class="kpi-label">Google → Intersect Power</div>
+      <div class="kpi-value">$4.75bn</div>
+      <div class="kpi-source">Dec 2025 · Integrated energy + DC parks</div>
+    </div>
+    <div class="kpi-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15);">
+      <div class="kpi-label">GIP/EQT → AES Corp.</div>
+      <div class="kpi-value">$33.4bn</div>
+      <div class="kpi-source">Mar 2026 · Clean power for hyperscalers</div>
+    </div>
+    <div class="kpi-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15);">
+      <div class="kpi-label">OpenAI + SoftBank → SB Energy</div>
+      <div class="kpi-value">$1.0bn</div>
+      <div class="kpi-source">Jan 2026 · Stargate powered DC campus</div>
+    </div>
+    <div class="kpi-card" style="background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.15);">
+      <div class="kpi-label">Powered Land Valuation</div>
+      <div class="kpi-value">€0.5–1.5M/MW</div>
+      <div class="kpi-source">ACS/GIP benchmark · Pre-construction</div>
+    </div>
+  </div>
+
+  <p class="body-text" style="color:rgba(255,255,255,0.85);">
+    Power sector M&A in 2025 reached <span class="highlight">$141.9 billion</span> across 35 deals — a 5x increase from $28 billion in 2024. Leading infrastructure investors — KKR, EQT, Brookfield, Blackstone — are converging at the energy-digital nexus, deploying capital into platforms that combine power origination, flexibility, and infrastructure delivery rather than standalone assets.
+  </p>
+
+  <p class="body-text" style="color:rgba(255,255,255,0.85);">
+    The message is clear: the market is paying a structural premium for <span class="highlight">companies that own the full energy value chain behind data centres</span>. Exus is the only European platform positioned to capture this premium.
+  </p>
+
+  <p class="body-text" style="color:rgba(255,255,255,0.85);">
+    BCG analysis confirms EU value cannibalization cost producers over $14 billion in 2025. Negative price hours doubled to 500+. Standalone renewables are losing value as penetration rises — multi-tech bundling, demand-side flexibility, and grid-forming assets are the winners. Exus's integrated model is architected for precisely this environment.
+  </p>
+  <span class="page-number">12</span>
+</div>
+
+<!-- ============================= SLIDE 13: STRATEGIC IMPERATIVES (RENUMBERED FROM 10) ============================= -->
+<div class="slide slide-dark">
+  <span class="confidential">Strictly Private & Confidential</span>
+  <div class="section-label">Strategic Implications</div>
+  <h1 class="slide-title">Three Imperatives for the Board</h1>
+  <div class="slide-subtitle">The integrated platform thesis is validated by execution and by the market. These are the priorities.</div>
+
+  <div style="display:flex; flex-direction:column; gap:24px; margin-top:20px;">
+    <div style="display:flex; gap:20px; align-items:flex-start;">
+      <div style="font-family:'Montserrat',sans-serif; font-size:3rem; font-weight:900; color:var(--teal-core); line-height:1; min-width:60px;">1</div>
+      <div>
+        <h3 style="font-family:'Montserrat',sans-serif; font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:6px;">Protect the Platform Premium</h3>
+        <p style="color:rgba(255,255,255,0.75); font-size:0.95rem; line-height:1.65; max-width:700px;">The integrated ER+ED architecture creates structural value that standalone entities cannot replicate. The €21.1M Setúbal grid bond, underwritten by ER's contracted revenue base, is proof of concept. Separating ER from ED would destroy this competitive advantage.</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:20px; align-items:flex-start;">
+      <div style="font-family:'Montserrat',sans-serif; font-size:3rem; font-weight:900; color:var(--teal-core); line-height:1; min-width:60px;">2</div>
+      <div>
+        <h3 style="font-family:'Montserrat',sans-serif; font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:6px;">Accelerate the ED Pipeline</h3>
+        <p style="color:rgba(255,255,255,0.75); font-size:0.95rem; line-height:1.65; max-width:700px;">3.3 GW across four sites represents first-mover positioning in European energy-digital infrastructure. Grid bonds, PSE connections, and land options are time-limited. The €230–250M capital commitment enables Exus to convert pipeline to powered land before competitors mobilise.</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:20px; align-items:flex-start;">
+      <div style="font-family:'Montserrat',sans-serif; font-size:3rem; font-weight:900; color:var(--teal-core); line-height:1; min-width:60px;">3</div>
+      <div>
+        <h3 style="font-family:'Montserrat',sans-serif; font-size:1.1rem; font-weight:700; color:#fff; margin-bottom:6px;">Execute the Capital Raise</h3>
+        <p style="color:rgba(255,255,255,0.75); font-size:0.95rem; line-height:1.65; max-width:700px;">The 2026 fund raise is the enabling event. €230–250M in pure equity, milestone-gated against development stages, funds the transition from pipeline to operating assets. The market window — validated by $141.9bn in power M&A — will not remain open indefinitely.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout callout-dark" style="margin-top:30px;">
+    <p><strong>Valuation Framework:</strong> At €0.5M/MW (entitled land benchmark), the 3.3 GW ED pipeline is valued at €1.65bn. The €230–250M capital raise funds development through construction completion, converting pipeline to operational powered land. This represents a 6.6× return on capital deployed, in line with institutional infrastructure return expectations.</p>
+    <p style="margin-top:12px;">The question before the Board is not whether the integrated energy-digital model works — the market has answered that. The question is whether Exus moves fast enough to capture the European opportunity before well-capitalised competitors close the gap. The market window will not remain open indefinitely.</p>
+  </div>
+  <span class="page-number">13</span>
+</div>
+
+</body>
+</html>
